@@ -45,3 +45,12 @@ on ouvre le profiler, qui détaille la requête qui vient d'être traitée :
 - les requêtes SQL de Doctrine,
 - la sécurité (utilisateur connecté, rôles), les formulaires, les événements,
   la configuration
+
+
+# Exercice 2
+
+## Erreur volontaire (sans return)
+
+Sans `return`, la méthode renvoie null, or un contrôleur Symfony doit toujours
+renvoyer un objet Response : Symfony affiche donc une erreur disant que le
+contrôleur doit retourner un objet Response mais a retourné null.
