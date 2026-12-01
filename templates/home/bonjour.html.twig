@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Bonjour{% endblock %}
+
+{% block body %}
+    {% if prenom %}
+        <h1>Bonjour {{ prenom|capitalize }} !</h1>
+    {% else %}
+        <h1>Bonjour inconnu !</h1>
+    {% endif %}
+{% endblock %}
