@@ -9,77 +9,19 @@ use Doctrine\Persistence\ObjectManager;
 class AppFixtures extends Fixture
 {
     private const FILMS = [
-        [
-            'titre' => 'Le Voyage de Chihiro',
-            'annee' => 2001,
-            'realisateur' => 'Hayao Miyazaki',
-            'genre' => 'animation',
-            'note' => 9
-        ],
-        [
-            'titre' => 'Parasite',
-            'annee' => 2019,
-            'realisateur' => 'Bong Joon-ho',
-            'genre' => 'thriller',
-            'note' => 9
-        ],
-        [
-            'titre' => 'Interstellar',
-            'annee' => 2014,
-            'realisateur' => 'Christopher Nolan',
-            'genre' => 'science-fiction',
-            'note' => 8
-        ],
-        [
-            'titre' => 'Le Bon, la Brute et le Truand',
-            'annee' => 1966,
-            'realisateur' => 'Sergio Leone',
-            'genre' => 'western',
-            'note' => 8
-        ],
-        [
-            'titre' => 'La Haine',
-            'annee' => 1995,
-            'realisateur' => 'Mathieu Kassovitz',
-            'genre' => 'drame',
-            'note' => 9
-        ],
-        [
-            'titre' => 'Blade Runner',
-            'annee' => 1982,
-            'realisateur' => 'Ridley Scott',
-            'genre' => 'science-fiction',
-            'note' => 7
-        ],
-        // 4 films ajoutés (question 5)
-        [
-            'titre' => 'Matrix',
-            'annee' => 1999,
-            'realisateur' => 'Lana et Lilly Wachowski',
-            'genre' => 'science-fiction',
-            'note' => 8
-        ],
-        [
-            'titre' => "Le Fabuleux Destin d'Amélie Poulain",
-            'annee' => 2001,
-            'realisateur' => 'Jean-Pierre Jeunet',
-            'genre' => 'comédie',
-            'note' => 8
-        ],
-        [
-            'titre' => 'Les Sept Samouraïs',
-            'annee' => 1954,
-            'realisateur' => 'Akira Kurosawa',
-            'genre' => 'drame',
-            'note' => 9
-        ],
-        [
-            'titre' => 'Mad Max: Fury Road',
-            'annee' => 2015,
-            'realisateur' => 'George Miller',
-            'genre' => 'action',
-            'note' => 8
-        ],
+        ['titre' => 'Le Voyage de Chihiro', 'annee' => 2001, 'realisateur' => 'Hayao Miyazaki', 'genre' => 'animation', 'note' => 9],
+        ['titre' => 'Parasite', 'annee' => 2019, 'realisateur' => 'Bong Joon-ho', 'genre' => 'thriller', 'note' => 9],
+        ['titre' => 'Interstellar', 'annee' => 2014, 'realisateur' => 'Christopher Nolan', 'genre' => 'science-fiction', 'note' => 8],
+        ['titre' => 'Le Bon, la Brute et le Truand', 'annee' => 1966, 'realisateur' => 'Sergio Leone', 'genre' => 'western', 'note' => 8],
+        ['titre' => 'La Haine', 'annee' => 1995, 'realisateur' => 'Mathieu Kassovitz', 'genre' => 'drame', 'note' => 9],
+        ['titre' => 'Blade Runner', 'annee' => 1982, 'realisateur' => 'Ridley Scott', 'genre' => 'science-fiction', 'note' => 7],
+        // les 6 films ajoutés
+        ['titre' => 'Matrix', 'annee' => 1999, 'realisateur' => 'Lana et Lilly Wachowski', 'genre' => 'science-fiction', 'note' => 8],
+        ['titre' => "Le Fabuleux Destin d'Amélie Poulain", 'annee' => 2001, 'realisateur' => 'Jean-Pierre Jeunet', 'genre' => 'comédie', 'note' => 8],
+        ['titre' => 'Les Sept Samouraïs', 'annee' => 1954, 'realisateur' => 'Akira Kurosawa', 'genre' => 'drame', 'note' => 9],
+        ['titre' => 'Mad Max: Fury Road', 'annee' => 2015, 'realisateur' => 'George Miller', 'genre' => 'action', 'note' => 8],
+        ['titre' => 'Pulp Fiction', 'annee' => 1994, 'realisateur' => 'Quentin Tarantino', 'genre' => 'thriller', 'note' => 9],
+        ['titre' => 'Le Parrain', 'annee' => 1972, 'realisateur' => 'Francis Ford Coppola', 'genre' => 'drame', 'note' => 9],
     ];
 
     public function load(ObjectManager $manager): void
