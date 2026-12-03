@@ -1,1 +1,23 @@
-<p>Le club compte {{ nbFilms }} films</p>
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil · CinéClub{% endblock %}
+
+{% block body %}
+    <h1>{{ club }}</h1>
+    <p>{{ slogan }}</p>
+    <p>Le club compte {{ nbFilms }} films</p>
+
+    <h2>Le top 3 du club</h2>
+    <ol>
+        {% for film in top %}
+            <li><a href="{{ path('film_show', {id: film.id}) }}">{{ film.titre }}</a> ({{ film.note }}/10)</li>
+        {% endfor %}
+    </ol>
+
+    <h2>Derniers ajouts</h2>
+    <ul>
+        {% for film in derniers %}
+            <li><a href="{{ path('film_show', {id: film.id}) }}">{{ film.titre }}</a></li>
+        {% endfor %}
+    </ul>
+{% endblock %}

@@ -1,11 +1,15 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Films{% endblock %}
+{% block title %}{{ titre }} · CinéClub{% endblock %}
 
 {% block body %}
     <h1>{{ titre }}</h1>
 
-    <p>{{ films|length }} films au catalogue</p>
+    {% if compte is defined %}
+        <p>{{ compte }} film(s) dans ce genre</p>
+    {% else %}
+        <p>{{ films|length }} films au catalogue</p>
+    {% endif %}
 
     <ul>
         {% for film in films %}
@@ -17,6 +21,8 @@
                     <strong>Coup de cœur</strong>
                 {% endif %}
             </li>
+        {% else %}
+            <li>Aucun film.</li>
         {% endfor %}
     </ul>
 {% endblock %}

@@ -2,7 +2,7 @@
 
 namespace App\Controller;
 
-use App\Entity\Film;                          // ← le use va ICI, en haut
+use App\Entity\Film;
 use App\Repository\FilmRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
@@ -20,8 +20,19 @@ class FilmController extends AbstractController
     }
 
     #[Route('/films/{id}', name: 'film_show', requirements: ['id' => '\d+'])]
-    public function show(Film $film): Response   // ← la méthode remplace l'ancienne show()
+    public function show(Film $film): Response
     {
         return $this->render('film/show.html.twig', ['film' => $film]);
     }
-}
+
+    // ↓ NOUVELLE méthode, collée ici
+    #[Route('/films/genre/{genre}', name: 'film_genre')]
+    public function parGenre(string $genre, FilmRepository $filmRepository): Response
+    {
+        return $this->render('film/index.html.twig', [
+            'titre'  => 'Genre : ' . $genre,
+            'films'  => $filmRepository->findBy(['genre' => $genre], ['titre' => 'ASC']),
+            'compte' => $filmRepository->count(['genre' => $genre]),
+        ]);
+    }
+}   // ← accolade de fin de la classe : la méthode doit être AVANT
