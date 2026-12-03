@@ -2,7 +2,7 @@
 
 namespace App\Controller;
 
-use App\Entity\Film;
+use App\Entity\Film;                          // ← le use va ICI, en haut
 use App\Repository\FilmRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
@@ -20,10 +20,8 @@ class FilmController extends AbstractController
     }
 
     #[Route('/films/{id}', name: 'film_show', requirements: ['id' => '\d+'])]
-    public function show(Film $film): Response
+    public function show(Film $film): Response   // ← la méthode remplace l'ancienne show()
     {
-        return $this->render('film/show.html.twig', [
-            'film' => $film,
-        ]);
+        return $this->render('film/show.html.twig', ['film' => $film]);
     }
 }
