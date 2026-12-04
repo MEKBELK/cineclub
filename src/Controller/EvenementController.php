@@ -14,7 +14,7 @@ class EvenementController extends AbstractController
     public function index(EvenementRepository $evenementRepository): Response
     {
         return $this->render('evenement/index.html.twig', [
-            'evenements' => $evenementRepository->findBy([], ['dateEvenement' => 'ASC']),
+            'evenements' => $evenementRepository->findAVenir(),
         ]);
     }
 
