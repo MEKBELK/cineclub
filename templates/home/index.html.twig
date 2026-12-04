@@ -7,6 +7,17 @@
     <p>{{ slogan }}</p>
     <p>Le club compte {{ nbFilms }} films</p>
 
+    <h2>Prochaine soirée</h2>
+    {% if prochaine %}
+        <p>
+            <a href="{{ path('evenement_show', {id: prochaine.id}) }}">{{ prochaine.titre }}</a>
+            le {{ prochaine.dateEvenement|date('d/m/Y') }} à {{ prochaine.dateEvenement|date('H\\hi') }}
+            · {{ prochaine.lieu }}
+        </p>
+    {% else %}
+        <p>Aucune soirée prévue.</p>
+    {% endif %}
+
     <h2>Le top 3 du club</h2>
     <ol>
         {% for film in top %}

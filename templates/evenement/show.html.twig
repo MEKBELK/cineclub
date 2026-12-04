@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ evenement.titre }} · CinéClub{% endblock %}
+
+{% block body %}
+    <h1>{{ evenement.titre }}</h1>
+    <ul>
+        <li>Date : {{ evenement.dateEvenement|date('d/m/Y') }} à {{ evenement.dateEvenement|date('H\\hi') }}</li>
+        <li>Lieu : {{ evenement.lieu }}</li>
+        <li>Places : {{ evenement.placesMax }}</li>
+    </ul>
+    {% if evenement.description %}
+        <p>{{ evenement.description|nl2br }}</p>
+    {% endif %}
+    <p><a href="{{ path('evenement_index') }}">← Retour aux soirées</a></p>
+{% endblock %}

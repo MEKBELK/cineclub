@@ -5,6 +5,7 @@ namespace App\DataFixtures;
 use App\Entity\Film;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
+use App\Entity\Evenement;
 
 class AppFixtures extends Fixture
 {
@@ -138,6 +139,42 @@ class AppFixtures extends Fixture
                 ->setDuree($donnees['duree'] ?? null);
 
             $manager->persist($film);
+        }
+        $soirees = [
+            [
+                'titre' => 'Soirée Miyazaki',
+                'date' => '2026-10-09 20:00',
+                'lieu' => 'Salle des fêtes',
+                'places' => 40,
+                'description' => 'Projection du Voyage de Chihiro, suivie d\'un échange.'
+            ],
+            ['titre' => 'Nuit du western', 'date' => '2026-11-20 19:30', 'lieu' => 'Cinéma Le Rex', 'places' => 80],
+            [
+                'titre' => 'Soirée La Haine',
+                'date' => '2026-12-18 20:30',
+                'lieu' => 'Maison des associations',
+                'places' => 50,
+                'description' => 'Projection et débat sur le film.'
+            ],
+            ['titre' => 'Marathon science-fiction', 'date' => '2027-01-22 18:00', 'lieu' => 'Cinéma Le Rex', 'places' => 120],
+            [
+                'titre' => 'Soirée courts-métrages',
+                'date' => '2027-02-12 21:00',
+                'lieu' => 'Salle des fêtes',
+                'places' => 60,
+                'description' => 'Une sélection de courts-métrages primés.'
+            ],
+        ];
+
+        foreach ($soirees as $donnees) {
+            $evenement = new Evenement();
+            $evenement->setTitre($donnees['titre'])
+                ->setDateEvenement(new \DateTimeImmutable($donnees['date']))
+                ->setLieu($donnees['lieu'])
+                ->setPlacesMax($donnees['places'])
+                ->setDescription($donnees['description'] ?? null);
+
+            $manager->persist($evenement);
         }
 
         $manager->flush();
