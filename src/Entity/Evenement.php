@@ -29,6 +29,9 @@ class Evenement
     #[ORM\Column]
     private ?int $placesMax = null;
 
+    #[ORM\ManyToOne]
+    private ?Film $film = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -90,6 +93,18 @@ class Evenement
     public function setPlacesMax(int $placesMax): static
     {
         $this->placesMax = $placesMax;
+
+        return $this;
+    }
+
+    public function getFilm(): ?Film
+    {
+        return $this->film;
+    }
+
+    public function setFilm(?Film $film): static
+    {
+        $this->film = $film;
 
         return $this;
     }

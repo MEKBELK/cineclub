@@ -4,13 +4,20 @@
 
 {% block body %}
     <h1>{{ evenement.titre }}</h1>
+
     <ul>
         <li>Date : {{ evenement.dateEvenement|date('d/m/Y') }} à {{ evenement.dateEvenement|date('H\\hi') }}</li>
         <li>Lieu : {{ evenement.lieu }}</li>
         <li>Places : {{ evenement.placesMax }}</li>
     </ul>
+
+    {% if evenement.film %}
+        <p>Film projeté : <a href="{{ path('film_show', {id: evenement.film.id}) }}">{{ evenement.film.titre }}</a></p>
+    {% endif %}
+
     {% if evenement.description %}
         <p>{{ evenement.description|nl2br }}</p>
     {% endif %}
+
     <p><a href="{{ path('evenement_index') }}">← Retour aux soirées</a></p>
 {% endblock %}
