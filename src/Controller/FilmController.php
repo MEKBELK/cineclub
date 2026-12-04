@@ -25,7 +25,6 @@ class FilmController extends AbstractController
         return $this->render('film/show.html.twig', ['film' => $film]);
     }
 
-    // ↓ NOUVELLE méthode, collée ici
     #[Route('/films/genre/{genre}', name: 'film_genre')]
     public function parGenre(string $genre, FilmRepository $filmRepository): Response
     {
@@ -35,4 +34,18 @@ class FilmController extends AbstractController
             'compte' => $filmRepository->count(['genre' => $genre]),
         ]);
     }
-}   // ← accolade de fin de la classe : la méthode doit être AVANT
+
+    #[Route('/films/hasard', name: 'film_hasard')]
+    public function hasard(FilmRepository $filmRepository): Response
+    {
+        $films = $filmRepository->findAll();
+
+        if (count($films) === 0) {
+            throw $this->createNotFoundException("La base ne contient aucun film : impossible d'en tirer un au hasard.");
+        }
+
+        $film = $films[array_rand($films)];
+
+        return $this->redirectToRoute('film_show', ['id' => $film->getId()]);
+    }
+}
