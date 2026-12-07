@@ -196,6 +196,19 @@ class AppFixtures extends Fixture
             $manager->persist($evenement);
         }
 
+        $faker = \Faker\Factory::create('fr_FR');
+        $genres = ['drame', 'comédie', 'thriller', 'animation', 'western', 'science-fiction', 'action'];
+
+        for ($i = 0; $i < 50; $i++) {
+            $film = new Film();
+            $film->setTitre(ucfirst($faker->words(3, true)))
+                ->setAnnee($faker->numberBetween(1950, 2026))
+                ->setRealisateur($faker->name())
+                ->setGenre($faker->randomElement($genres))
+                ->setNote($faker->numberBetween(1, 10));
+            $manager->persist($film);
+        }
+
         $manager->flush();
     }
 }
