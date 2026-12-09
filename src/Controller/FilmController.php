@@ -3,6 +3,9 @@
 namespace App\Controller;
 
 use App\Entity\Film;
+use App\Form\FilmType;
+use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Component\HttpFoundation\Request;
 use App\Repository\FilmRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
@@ -47,5 +50,23 @@ class FilmController extends AbstractController
         $film = $films[array_rand($films)];
 
         return $this->redirectToRoute('film_show', ['id' => $film->getId()]);
+    }
+    #[Route('/films/nouveau', name: 'film_new')]
+    public function new(Request $request, EntityManagerInterface $em): Response
+    {
+        $film = new Film();
+        $form = $this->createForm(FilmType::class, $film);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $em->persist($film);
+            $em->flush();
+
+            return $this->redirectToRoute('film_show', ['id' => $film->getId()]);
+        }
+
+        return $this->render('film/new.html.twig', [
+            'form' => $form,
+        ]);
     }
 }
