@@ -3,6 +3,7 @@
 namespace App\Entity;
 
 use App\Repository\FilmRepository;
+use Symfony\Component\Validator\Constraints as Assert;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
@@ -15,18 +16,30 @@ class Film
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message: 'Le titre est obligatoire.')]
+    #[Assert\Length(min: 2, max: 255, minMessage: 'Le titre doit contenir au moins {{ limit }} caractères.')]
     private ?string $titre = null;
 
-    #[ORM\Column(type: Types::SMALLINT, nullable: true)]
+    #[ORM\Column]
+    #[Assert\NotBlank(message: "L'année est obligatoire.")]
+    #[Assert\Range(min: 1895, max: 2027, notInRangeMessage: "L'année doit être comprise entre {{ min }} et {{ max }}.")]
     private ?int $annee = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message: 'Le réalisateur est obligatoire.')]
     private ?string $realisateur = null;
 
-    #[ORM\Column(length: 50)]
+    #[ORM\Column(length: 100)]
+    #[Assert\NotBlank(message: 'Le genre est obligatoire.')]
+    #[Assert\Choice(
+        choices: ['animation', 'drame', 'science-fiction', 'thriller', 'western'],
+        message: 'Ce genre n\'est pas dans la liste.'
+    )]
     private ?string $genre = null;
 
-    #[ORM\Column(type: Types::SMALLINT)]
+    #[ORM\Column]
+    #[Assert\NotBlank(message: 'La note est obligatoire.')]
+    #[Assert\Range(min: 0, max: 10, notInRangeMessage: 'La note doit être comprise entre {{ min }} et {{ max }}.')]
     private ?int $note = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
@@ -45,7 +58,7 @@ class Film
         return $this->titre;
     }
 
-    public function setTitre(string $titre): static
+    public function setTitre(?string $titre): static
     {
         $this->titre = $titre;
 
@@ -69,7 +82,7 @@ class Film
         return $this->realisateur;
     }
 
-    public function setRealisateur(string $realisateur): static
+    public function setRealisateur(?string $realisateur): static
     {
         $this->realisateur = $realisateur;
 
@@ -81,7 +94,7 @@ class Film
         return $this->genre;
     }
 
-    public function setGenre(string $genre): static
+    public function setGenre(?string $genre): static
     {
         $this->genre = $genre;
 
@@ -93,7 +106,7 @@ class Film
         return $this->note;
     }
 
-    public function setNote(int $note): static
+    public function setNote(?int $note): static
     {
         $this->note = $note;
 

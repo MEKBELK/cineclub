@@ -4,6 +4,7 @@
 
 {% block body %}
     <h1>{{ titre }}</h1>
+    <p><a href="{{ path('film_new') }}">+ Ajouter un film</a></p>
 
     {% if compte is defined %}
         <p>{{ compte }} film(s) dans ce genre</p>
