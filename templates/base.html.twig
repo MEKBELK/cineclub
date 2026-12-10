@@ -12,20 +12,30 @@
     </head>
     <body>
         <nav>
-            <a href="{{ path('app_home') }}"
-               class="{{ app.current_route == 'app_home' ? 'actif' }}">Accueil</a>
+            <a
+                href="{{ path('app_home') }}"
+                class="{{ app.current_route == 'app_home' ? 'actif' }}"
+            >Accueil</a>
 
-            <a href="{{ path('film_index') }}"
-               class="{{ app.current_route starts with 'film_' ? 'actif' }}">Films</a>
+            <a
+                href="{{ path('film_index') }}"
+                class="{{ app.current_route starts with 'film_' ? 'actif' }}"
+            >Films</a>
 
-            <a href="{{ path('evenement_index') }}"
-               class="{{ app.current_route starts with 'evenement_' ? 'actif' }}">Soirées</a>
+            <a
+                href="{{ path('evenement_index') }}"
+                class="{{ app.current_route starts with 'evenement_' ? 'actif' }}"
+            >Soirées</a>
 
             <a href="{{ path('film_hasard') }}">Un film au hasard</a>
             
         </nav>
 
         <main>
+            {% for message in app.flashes('success') %}
+                <div class="flash">{{ message }}</div>
+            {% endfor %}
+
             {% block body %}{% endblock %}
         </main>
 

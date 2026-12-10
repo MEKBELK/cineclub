@@ -5,7 +5,10 @@
 {% block body %}
     <h1>{{ film.titre }}</h1>
     <a href="{{ path('film_edit', {id: film.id}) }}">Modifier</a>
-    <a href="{{ path('film_delete', {id: film.id}) }}">Supprimer</a>
+    <a
+        href="{{ path('film_delete', {id: film.id}) }}"
+        onclick="return confirm('Supprimer ce film ?');"
+    >Supprimer</a>
     <ul>
         <li>Année : {{ film.annee }}</li>
         <li>Réalisateur : {{ film.realisateur }}</li>

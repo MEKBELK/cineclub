@@ -1,14 +1,9 @@
-{% extends 'base.html.twig' %}
+{% extends 'base.html.twig' %}   {# reprend le cadre commun du site #}
 
 {% block title %}Ajouter un film{% endblock %}
 
 {% block body %}
     <h1>Ajouter un film</h1>
-
-    {{ form_start(form, {attr: {novalidate: 'novalidate'}}) }}
-        {{ form_widget(form) }}
-        <button type="submit">Enregistrer</button>
-    {{ form_end(form) }}
-
-    <p><a href="{{ path('film_index') }}">← Retour au catalogue</a></p>
+    {{ include('film/_form.html.twig', {bouton: 'Ajouter le film'}) }}   {# insère le formulaire #}
+    <p><a href="{{ path('film_index') }}">Retour à la liste</a></p>
 {% endblock %}

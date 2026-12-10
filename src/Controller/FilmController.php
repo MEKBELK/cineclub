@@ -61,6 +61,7 @@ class FilmController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $em->persist($film);
             $em->flush();
+            $this->addFlash('success', 'Film ajouté');
 
             return $this->redirectToRoute('film_show', ['id' => $film->getId()]);
         }
@@ -70,27 +71,28 @@ class FilmController extends AbstractController
         ]);
     }
     #[Route('/films/{id}/modifier', name: 'film_edit', requirements: ['id' => '\d+'])]
-public function edit(Film $film, Request $request, EntityManagerInterface $em): Response
-{
-    $form = $this->createForm(FilmType::class, $film);
-    $form->handleRequest($request);
+    public function edit(Film $film, Request $request, EntityManagerInterface $em): Response
+    {
+        $form = $this->createForm(FilmType::class, $film);
+        $form->handleRequest($request);
 
-    if ($form->isSubmitted() && $form->isValid()) {
+        if ($form->isSubmitted() && $form->isValid()) {
+            $em->flush();
+            $this->addFlash('success', 'Film modifié');
+            return $this->redirectToRoute('film_show', ['id' => $film->getId()]);
+        }
+
+        return $this->render('film/edit.html.twig', [
+            'form' => $form,
+            'film' => $film,
+        ]);
+    }
+    #[Route('/films/{id}/supprimer', name: 'film_delete', requirements: ['id' => '\d+'])]
+    public function delete(Film $film, EntityManagerInterface $em): Response
+    {
+        $em->remove($film);
         $em->flush();
+        $this->addFlash('success', 'Film supprimé');
         return $this->redirectToRoute('film_index');
     }
-
-    return $this->render('film/edit.html.twig', [
-        'form' => $form,
-        'film' => $film,
-    ]);
-}
-#[Route('/films/{id}/supprimer', name: 'film_delete', requirements: ['id' => '\d+'])]
-public function delete(Film $film, EntityManagerInterface $em): Response
-{
-    $em->remove($film);
-    $em->flush();
-
-    return $this->redirectToRoute('film_index');
-}
 }

@@ -4,11 +4,6 @@
 
 {% block body %}
     <h1>Modifier « {{ film.titre }} »</h1>
-
-    {{ form_start(form) }}
-        {{ form_widget(form) }}
-        <button type="submit">Enregistrer</button>
-    {{ form_end(form) }}
-
-    <p><a href="{{ path('film_index') }}">Retour à la liste</a></p>
+    {{ include('film/_form.html.twig', {bouton: 'Enregistrer'}) }}
+    <p><a href="{{ path('film_show', {id: film.id}) }}">Annuler</a></p>   {# retour à la fiche #}
 {% endblock %}
