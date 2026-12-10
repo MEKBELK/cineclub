@@ -4,7 +4,8 @@
 
 {% block body %}
     <h1>{{ film.titre }}</h1>
-
+    <a href="{{ path('film_edit', {id: film.id}) }}">Modifier</a>
+    <a href="{{ path('film_delete', {id: film.id}) }}">Supprimer</a>
     <ul>
         <li>Année : {{ film.annee }}</li>
         <li>Réalisateur : {{ film.realisateur }}</li>
@@ -24,4 +25,5 @@
     {% endif %}
 
     <p><a href="{{ path('film_index') }}">← Retour à la liste</a></p>
+    
 {% endblock %}
