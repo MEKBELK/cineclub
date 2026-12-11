@@ -4,6 +4,12 @@
 
 {% block body %}
     <h1>{{ evenement.titre }}</h1>
+    <a href="{{ path('evenement_edit', {id: evenement.id}) }}">Modifier</a>
+    <a
+        href="{{ path('evenement_delete', {id: evenement.id}) }}"
+        onclick="return confirm('Supprimer cette soirée ?');"
+    >Supprimer</a>
+
 
     <ul>
         <li>Date : {{ evenement.dateEvenement|date('d/m/Y') }} à {{ evenement.dateEvenement|date('H\\hi') }}</li>
@@ -19,5 +25,6 @@
         <p>{{ evenement.description|nl2br }}</p>
     {% endif %}
 
+    
     <p><a href="{{ path('evenement_index') }}">← Retour aux soirées</a></p>
 {% endblock %}

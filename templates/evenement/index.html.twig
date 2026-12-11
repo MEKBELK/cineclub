@@ -4,6 +4,7 @@
 
 {% block body %}
     <h1>Les soirées du club</h1>
+    <a href="{{ path('evenement_new') }}">+ Ajouter une soirée</a>
     <ul>
         {% for evenement in evenements %}
             <li>
