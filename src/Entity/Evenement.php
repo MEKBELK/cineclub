@@ -35,7 +35,8 @@ class Evenement
     #[Assert\Range(min: 1, max: 500, notInRangeMessage: 'Entre {{ min }} et {{ max }} places.')]
     private ?int $placesMax = null;
 
-    #[ORM\ManyToOne]
+    #[ORM\ManyToOne(inversedBy: 'evenements')]
+    #[ORM\JoinColumn(onDelete: 'SET NULL')]
     private ?Film $film = null;
 
     public function getId(): ?int

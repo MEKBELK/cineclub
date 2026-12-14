@@ -6,6 +6,8 @@ use App\Repository\FilmRepository;
 use Symfony\Component\Validator\Constraints as Assert;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 
 #[ORM\Entity(repositoryClass: FilmRepository::class)]
 class Film
@@ -47,7 +49,16 @@ class Film
 
     #[ORM\Column(nullable: true)]
     private ?int $duree = null;
+    /**
+     * @var Collection<int, Evenement>
+     */
+    #[ORM\OneToMany(targetEntity: Evenement::class, mappedBy: 'film')]
+    private Collection $evenements;
 
+    public function __construct()
+    {
+        $this->evenements = new ArrayCollection();
+    }
     public function getId(): ?int
     {
         return $this->id;
@@ -133,6 +144,35 @@ class Film
     public function setDuree(?int $duree): static
     {
         $this->duree = $duree;
+
+        return $this;
+    }
+    /**
+     * @return Collection<int, Evenement>
+     */
+    public function getEvenements(): Collection
+    {
+        return $this->evenements;
+    }
+
+    public function addEvenement(Evenement $evenement): static
+    {
+        if (!$this->evenements->contains($evenement)) {
+            $this->evenements->add($evenement);
+            $evenement->setFilm($this);
+        }
+
+        return $this;
+    }
+
+    public function removeEvenement(Evenement $evenement): static
+    {
+        if ($this->evenements->removeElement($evenement)) {
+            // on retire le lien seulement si cette soirée pointait vers ce film
+            if ($evenement->getFilm() === $this) {
+                $evenement->setFilm(null);
+            }
+        }
 
         return $this;
     }

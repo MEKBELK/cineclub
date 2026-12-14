@@ -26,6 +26,17 @@
     {% else %}
         <p>Pas encore de résumé.</p>
     {% endif %}
+<h2>Soirées</h2>
+
+{% for evenement in film.evenements %}
+    <p>
+        <a href="{{ path('evenement_show', {id: evenement.id}) }}">{{ evenement.titre }}</a>
+        · {{ evenement.dateEvenement|date('d/m/Y à H\\hi') }}
+    </p>
+{% else %}
+    <p>Aucune soirée prévue.</p>
+{% endfor %}
+    
 
     <p><a href="{{ path('film_index') }}">← Retour à la liste</a></p>
     
