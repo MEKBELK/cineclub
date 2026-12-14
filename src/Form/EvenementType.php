@@ -1,0 +1,47 @@
+<?php
+
+namespace App\Form;
+
+use App\Entity\Evenement;
+use App\Entity\Film;
+use Symfony\Bridge\Doctrine\Form\Type\EntityType;
+use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\DateTimeType;
+use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\OptionsResolver\OptionsResolver;
+
+class EvenementType extends AbstractType
+{
+    public function buildForm(FormBuilderInterface $builder, array $options): void
+    {
+        $builder
+            ->add('titre')
+            ->add('dateEvenement', null, [
+                'label' => 'Date et heure',
+                'widget' => 'single_text',          // un seul champ au lieu de 5 listes
+                'input' => 'datetime_immutable',    // fournit un DateTimeImmutable, ce que le setter exige
+            ])
+            ->add('lieu')
+            ->add('description')
+            ->add('placesMax')
+            ->add('film', EntityType::class, [
+                'class' => Film::class,
+                'choice_label' => 'id',
+            ])
+            ->add('film', EntityType::class, [
+                'class' => Film::class,                        // on choisit parmi les objets Film en base
+                'choice_label' => 'titre',                     // texte affiché dans la liste : le titre
+                'required' => false,                           // le choix est facultatif
+                'placeholder' => 'Aucun film pour le moment',  // première option vide
+                'label' => 'Film projeté',
+            ])
+        ;
+    }
+
+    public function configureOptions(OptionsResolver $resolver): void
+    {
+        $resolver->setDefaults([
+            'data_class' => Evenement::class,
+        ]);
+    }
+}

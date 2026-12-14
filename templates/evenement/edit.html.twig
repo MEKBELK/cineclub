@@ -1,0 +1,9 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier {{ evenement.titre }}{% endblock %}
+
+{% block body %}
+    <h1>Modifier « {{ evenement.titre }} »</h1>
+    {{ include('film/_form.html.twig', {bouton: 'Modifier'}) }}
+    <p><a href="{{ path('evenement_show', {id: evenement.id}) }}">Annuler</a></p>  
+{% endblock %}

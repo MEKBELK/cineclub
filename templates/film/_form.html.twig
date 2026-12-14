@@ -1,0 +1,4 @@
+{{ form_start(form, {attr: {novalidate: 'novalidate'}}) }}  {# ouvre <form> ; novalidate = pas de vérif navigateur #}
+    {{ form_widget(form) }}                                  {# affiche tous les champs, avec leurs erreurs #}
+    <button type="submit">{{ bouton }}</button>              {# {{ bouton }} = variable donnée par la page qui inclut #}
+{{ form_end(form) }}                                         {# ferme </form> + jeton de sécurité caché #}
