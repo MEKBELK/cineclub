@@ -3,6 +3,7 @@
 namespace App\Entity;
 
 use App\Repository\CritiqueRepository;
+use Symfony\Component\Validator\Constraints as Assert;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
@@ -15,12 +16,17 @@ class Critique
     private ?int $id = null;
 
     #[ORM\Column(length: 100)]
+    #[Assert\NotBlank(message: "L'auteur est obligatoire.")]
     private ?string $auteur = null;
 
     #[ORM\Column]
+    #[Assert\NotBlank(message: 'La note est obligatoire.')]
+    #[Assert\Range(min: 0, max: 10, notInRangeMessage: 'La note doit être comprise entre {{ min }} et {{ max }}.')]
     private ?int $note = null;
 
     #[ORM\Column(type: Types::TEXT)]
+    #[Assert\NotBlank(message: 'Le texte est obligatoire.')]
+    #[Assert\Length(min: 10, minMessage: 'Le texte doit contenir au moins {{ limit }} caractères.')]
     private ?string $texte = null;
 
     #[ORM\Column]
@@ -40,7 +46,7 @@ class Critique
         return $this->auteur;
     }
 
-    public function setAuteur(string $auteur): static
+    public function setAuteur(?string $auteur): static
     {
         $this->auteur = $auteur;
 
@@ -52,7 +58,7 @@ class Critique
         return $this->note;
     }
 
-    public function setNote(int $note): static
+    public function setNote(?int $note): static
     {
         $this->note = $note;
 
@@ -64,7 +70,7 @@ class Critique
         return $this->texte;
     }
 
-    public function setTexte(string $texte): static
+    public function setTexte(?string $texte): static
     {
         $this->texte = $texte;
 

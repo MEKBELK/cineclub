@@ -28,6 +28,10 @@
             >Soirées</a>
 
             <a href="{{ path('film_hasard') }}">Un film au hasard</a>
+            <a
+                href="{{ path('app_critique_index') }}"
+                class="{{ app.current_route starts with 'app_critique_' ? 'actif' }}"
+            >Critiques</a>
             
         </nav>
 
