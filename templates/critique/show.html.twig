@@ -3,7 +3,8 @@
 {% block title %}Critique{% endblock %}
 
 {% block body %}
-    <h1>Critique de {{ critique.auteur }}</h1>
+    <h1>Critique du film {{ critique.film.titre }} ({{ critique.film.annee }})</h1>
+    <p>Par {{ critique.auteur }}</p>
 
     <ul>
         <li>Note : {{ critique.note }}/10</li>

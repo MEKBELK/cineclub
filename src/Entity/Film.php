@@ -55,9 +55,16 @@ class Film
     #[ORM\OneToMany(targetEntity: Evenement::class, mappedBy: 'film')]
     private Collection $evenements;
 
+    /**
+     * @var Collection<int, Critique>
+     */
+    #[ORM\OneToMany(targetEntity: Critique::class, mappedBy: 'film', orphanRemoval: true)]
+    private Collection $critiques;
+
     public function __construct()
     {
         $this->evenements = new ArrayCollection();
+        $this->critiques = new ArrayCollection();
     }
     public function getId(): ?int
     {
@@ -176,4 +183,47 @@ class Film
 
         return $this;
     }
+
+    /**
+     * @return Collection<int, Critique>
+     */
+    public function getCritiques(): Collection
+    {
+        return $this->critiques;
+    }
+
+    public function addCritique(Critique $critique): static
+    {
+        if (!$this->critiques->contains($critique)) {
+            $this->critiques->add($critique);
+            $critique->setFilm($this);
+        }
+
+        return $this;
+    }
+
+    public function removeCritique(Critique $critique): static
+    {
+        if ($this->critiques->removeElement($critique)) {
+            // set the owning side to null (unless already changed)
+            if ($critique->getFilm() === $this) {
+                $critique->setFilm(null);
+            }
+        }
+
+        return $this;
+    }
+    public function getMoyenneCritiques(): ?float
+{
+    if ($this->critiques->isEmpty()) {
+        return null;
+    }
+
+    $somme = 0;
+    foreach ($this->critiques as $critique) {
+        $somme += $critique->getNote();
+    }
+
+    return $somme / $this->critiques->count();
+}
 }

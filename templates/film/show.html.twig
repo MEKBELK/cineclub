@@ -9,6 +9,7 @@
         href="{{ path('film_delete', {id: film.id}) }}"
         onclick="return confirm('Supprimer ce film ?');"
     >Supprimer</a>
+    <a href="{{ path('app_critique_new') }}">Écrire une critique</a>
     <ul>
         <li>Année : {{ film.annee }}</li>
         <li>Réalisateur : {{ film.realisateur }}</li>
@@ -26,16 +27,33 @@
     {% else %}
         <p>Pas encore de résumé.</p>
     {% endif %}
-<h2>Soirées</h2>
+    <h2>Soirées</h2>
 
-{% for evenement in film.evenements %}
-    <p>
-        <a href="{{ path('evenement_show', {id: evenement.id}) }}">{{ evenement.titre }}</a>
-        · {{ evenement.dateEvenement|date('d/m/Y à H\\hi') }}
-    </p>
-{% else %}
-    <p>Aucune soirée prévue.</p>
-{% endfor %}
+    {% for evenement in film.evenements %}
+        <p>
+            <a href="{{ path('evenement_show', {id: evenement.id}) }}">{{ evenement.titre }}</a>
+            · {{ evenement.dateEvenement|date('d/m/Y à H\\hi') }}
+        </p>
+    {% else %}
+        <p>Aucune soirée prévue.</p>
+    {% endfor %}
+
+    <h2>Critiques ({{ film.critiques|length }})</h2>
+
+    {% if film.moyenneCritiques is not null %}
+        <p>Moyenne des critiques : {{ film.moyenneCritiques|number_format(1, ',') }}/10</p>
+    {% endif %}
+
+    {% for critique in film.critiques %}
+        <p>
+            <strong>{{ critique.auteur }}</strong>
+            — {{ critique.note }}/10
+            — {{ critique.creeLe|date('d/m/Y') }}<br>
+            {{ critique.texte }}
+        </p>
+    {% else %}
+        <p>Pas encore de critique.</p>
+    {% endfor %}
     
 
     <p><a href="{{ path('film_index') }}">← Retour à la liste</a></p>
