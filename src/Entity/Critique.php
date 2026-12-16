@@ -33,7 +33,7 @@ class Critique
     private ?\DateTimeImmutable $creeLe = null;
 
     #[ORM\ManyToOne(inversedBy: 'critiques')]
-    #[ORM\JoinColumn(nullable: false)]
+   #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
     private ?film $film = null;
     public function __construct()
     {
