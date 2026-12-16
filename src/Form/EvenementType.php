@@ -32,7 +32,7 @@ class EvenementType extends AbstractType
                 'class' => Film::class,                        // on choisit parmi les objets Film en base
                 'choice_label' => 'titre',                     // texte affiché dans la liste : le titre
                 'required' => false,                           // le choix est facultatif
-                'placeholder' => 'Aucun film pour le moment',  // première option vide
+                'placeholder' => 'Film à venir',  // première option vide
                 'label' => 'Film projeté',
             ])
         ;

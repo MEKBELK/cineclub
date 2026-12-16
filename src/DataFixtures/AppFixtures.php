@@ -4,6 +4,7 @@ namespace App\DataFixtures;
 
 use App\Entity\Evenement;
 use App\Entity\Film;
+use App\Entity\Critique;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
 
@@ -194,6 +195,23 @@ class AppFixtures extends Fixture
             }
 
             $manager->persist($evenement);
+        }
+        $critiques = [
+            ['Léa',   9,  "Un chef-d'œuvre, on en sort ému.",         'Parasite'],
+            ['Marc',  7,  'Très bon film, un peu long à la fin.',     'Parasite'],
+            ['Sofia', 8,  'Visuellement magnifique, à revoir.',       'Interstellar'],
+            ['Hugo',  4,  'Une histoire sans grand intérêt, déçu.',   'Interstellar'],
+            ['Inès',  10, 'Le meilleur film que nous ayons projeté.', 'Blade Runner'],
+            ['Karim', 6,  'Correct, sans plus mais agréable.',        'Blade Runner'],
+        ];
+
+        foreach ($critiques as [$auteur, $note, $texte, $titreFilm]) {
+            $critique = new Critique();
+            $critique->setAuteur($auteur)
+                ->setNote($note)
+                ->setTexte($texte)
+                ->setFilm($objetsFilms[$titreFilm]);   // l'OBJET Film retrouvé grâce à son titre
+            $manager->persist($critique);
         }
 
         $faker = \Faker\Factory::create('fr_FR');
