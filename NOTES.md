@@ -2,7 +2,6 @@ Oui. Twig sait lire un tableau comme un objet. Pour `film.titre`, il essaie la c
 
 « La table `film` contient déjà des lignes qui n'ont ni synopsis ni durée. Une colonne `NOT NULL` sans valeur par défaut ne peut pas être ajoutée à une table non vide : la migration échouerait. Rendre les champs nullable permet aux films existants de valoir `null` en attendant qu'on les remplisse. De plus, ces informations sont réellement facultatives. »
 
-
 ## 16/12/2026 Partie make:CRUD
 
 ### Exercice 2 : cinq différences entre CritiqueController et FilmController
@@ -34,3 +33,12 @@ CASCADE ici : une critique n'a pas de sens sans son film. SET NULL pour une soir
 3. Parce que la relation est portée par le côté ManyToOne (critique.film_id) : le côté OneToMany (Film::$critiques) n'est qu'un moyen de retrouver les critiques, il ne crée aucune colonne.
 4. 'choice_label' => 'titre' dans les options de l'EntityType.
 5. CASCADE si l'enfant n'a pas de sens sans le parent ; SET NULL s'il peut exister seul (relation nullable) ; rien si on veut interdire la suppression du parent.
+
+
+### 17/12/2026 : Mission 3 du TP test de trois profils:
+
+| Profil                 | `/films/nouveau`         | `/films/N/supprimer`               |
+| ---------------------- | -------------------------- | ------------------------------------ |
+| Visiteur non connecté | redirection vers`/login` | redirection vers`/login`           |
+| Membre (`ROLE_USER`) | formulaire affiché        | **erreur 403**(accès refusé) |
+| Admin                  | formulaire affiché        | film supprimé                       |

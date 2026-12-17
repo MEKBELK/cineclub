@@ -5,6 +5,7 @@ namespace App\Controller;
 use App\Entity\Critique;
 use App\Form\CritiqueType;
 use App\Repository\CritiqueRepository;
+use App\Entity\User;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -26,6 +27,10 @@ final class CritiqueController extends AbstractController
     public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
         $critique = new Critique();
+
+        /** @var User $user */
+        $user = $this->getUser();
+        $critique->setAuteur($user->getPseudo());
         $form = $this->createForm(CritiqueType::class, $critique);
         $form->handleRequest($request);
 
@@ -71,7 +76,7 @@ final class CritiqueController extends AbstractController
     #[Route('/{id}', name: 'app_critique_delete', methods: ['POST'])]
     public function delete(Request $request, Critique $critique, EntityManagerInterface $entityManager): Response
     {
-        if ($this->isCsrfTokenValid('delete'.$critique->getId(), $request->getPayload()->getString('_token'))) {
+        if ($this->isCsrfTokenValid('delete' . $critique->getId(), $request->getPayload()->getString('_token'))) {
             $entityManager->remove($critique);
             $entityManager->flush();
         }
