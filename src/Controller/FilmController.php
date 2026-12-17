@@ -4,6 +4,7 @@ namespace App\Controller;
 
 use App\Entity\Film;
 use App\Form\FilmType;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\Request;
 use App\Repository\FilmRepository;
@@ -52,6 +53,7 @@ class FilmController extends AbstractController
         return $this->redirectToRoute('film_show', ['id' => $film->getId()]);
     }
     #[Route('/films/nouveau', name: 'film_new')]
+    #[IsGranted('ROLE_USER')]
     public function new(Request $request, EntityManagerInterface $em): Response
     {
         $film = new Film();
@@ -71,6 +73,7 @@ class FilmController extends AbstractController
         ]);
     }
     #[Route('/films/{id}/modifier', name: 'film_edit', requirements: ['id' => '\d+'])]
+    #[IsGranted('ROLE_USER')]
     public function edit(Film $film, Request $request, EntityManagerInterface $em): Response
     {
         $form = $this->createForm(FilmType::class, $film);
@@ -88,6 +91,7 @@ class FilmController extends AbstractController
         ]);
     }
     #[Route('/films/{id}/supprimer', name: 'film_delete', requirements: ['id' => '\d+'])]
+    #[IsGranted('ROLE_ADMIN')]
     public function delete(Film $film, EntityManagerInterface $em): Response
     {
         $em->remove($film);

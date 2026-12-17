@@ -4,12 +4,16 @@
 
 {% block body %}
     <h1>{{ film.titre }}</h1>
-    <a href="{{ path('film_edit', {id: film.id}) }}">Modifier</a>
-    <a
-        href="{{ path('film_delete', {id: film.id}) }}"
-        onclick="return confirm('Supprimer ce film ?');"
-    >Supprimer</a>
-    <a href="{{ path('app_critique_new') }}">Écrire une critique</a>
+    {% if is_granted('ROLE_USER') %}
+        <a href="{{ path('film_edit', {id: film.id}) }}">Modifier</a>
+        <a href="{{ path('app_critique_new') }}">Écrire une critique</a>
+    {% endif %}
+    {% if is_granted('ROLE_ADMIN') %}
+        <a
+            href="{{ path('film_delete', {id: film.id}) }}"
+            onclick="return confirm('Supprimer ce film ?');"
+        >Supprimer</a>
+    {% endif %}
     <ul>
         <li>Année : {{ film.annee }}</li>
         <li>Réalisateur : {{ film.realisateur }}</li>

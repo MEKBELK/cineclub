@@ -4,9 +4,9 @@
 
 {% block body %}
     <h1>Les critiques</h1>
-
+{% if is_granted('ROLE_USER') %}
     <a href="{{ path('app_critique_new') }}">+ Écrire une critique</a>
-
+{% endif %}
     <table>
         <thead>
             <tr>
@@ -30,7 +30,9 @@
                     <td>{{ critique.creeLe ? critique.creeLe|date('d/m/Y') : '' }}</td>
                     <td>
                         <a href="{{ path('app_critique_show', {id: critique.id}) }}">Voir</a>
+                        {% if is_granted('ROLE_USER') %}
                         <a href="{{ path('app_critique_edit', {id: critique.id}) }}">Modifier</a>
+                        {% endif %}
                     </td>
                 </tr>
             {% else %}

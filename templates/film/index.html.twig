@@ -4,7 +4,10 @@
 
 {% block body %}
     <h1>{{ titre }}</h1>
-    <p><a href="{{ path('film_new') }}">+ Ajouter un film</a></p>
+    {% if is_granted('ROLE_USER') %}
+        <a href="{{ path('film_new') }}">+ Ajouter un film</a>
+    {% endif %}
+    
 
     {% if compte is defined %}
         <p>{{ compte }} film(s) dans ce genre</p>

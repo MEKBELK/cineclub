@@ -13,7 +13,8 @@
     <p>{{ critique.texte }}</p>
 
     <a href="{{ path('app_critique_index') }}">← Retour aux critiques</a>
-    <a href="{{ path('app_critique_edit', {id: critique.id}) }}">Modifier</a>
-
+    {% if is_granted('ROLE_USER') %}
+        <a href="{{ path('app_critique_edit', {id: critique.id}) }}">Modifier</a>
+    {% endif %}
     {{ include('critique/_delete_form.html.twig') }}
 {% endblock %}
