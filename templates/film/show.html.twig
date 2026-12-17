@@ -50,10 +50,8 @@
 
     {% for critique in film.critiques %}
         <p>
-            <strong>{{ critique.auteur }}</strong>
-            — {{ critique.note }}/10
-            — {{ critique.creeLe|date('d/m/Y') }}<br>
-            {{ critique.texte }}
+            {{ critique.note }}/10 — {{ critique.texte }}<br>
+            <small>par {{ critique.auteur }}, le {{ critique.creeLe|date('d/m/Y') }}</small>
         </p>
     {% else %}
         <p>Pas encore de critique.</p>
