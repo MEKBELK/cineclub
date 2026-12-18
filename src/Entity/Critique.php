@@ -16,7 +16,6 @@ class Critique
     private ?int $id = null;
 
 
-
     #[ORM\Column]
     #[Assert\NotBlank(message: 'La note est obligatoire.')]
     #[Assert\Range(min: 0, max: 10, notInRangeMessage: 'La note doit être comprise entre {{ min }} et {{ max }}.')]
@@ -43,6 +42,13 @@ class Critique
         return $this->id;
     }
 
+<<<<<<< HEAD
+=======
+    
+
+   
+
+>>>>>>> critiques
     public function getNote(): ?int
     {
         return $this->note;
