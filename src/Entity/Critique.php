@@ -15,9 +15,7 @@ class Critique
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column(length: 100)]
-    #[Assert\NotBlank(message: "L'auteur est obligatoire.")]
-    private ?string $auteur = null;
+    
 
     #[ORM\Column]
     #[Assert\NotBlank(message: 'La note est obligatoire.')]
@@ -45,17 +43,9 @@ class Critique
         return $this->id;
     }
 
-    public function getAuteur(): ?string
-    {
-        return $this->auteur;
-    }
+    
 
-    public function setAuteur(?string $auteur): static
-    {
-        $this->auteur = $auteur;
-
-        return $this;
-    }
+   
 
     public function getNote(): ?int
     {
