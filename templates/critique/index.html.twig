@@ -4,9 +4,9 @@
 
 {% block body %}
     <h1>Les critiques</h1>
-{% if is_granted('ROLE_USER') %}
-    <a href="{{ path('app_critique_new') }}">+ Écrire une critique</a>
-{% endif %}
+    {% if is_granted('ROLE_USER') %}
+        <a href="{{ path('app_critique_new') }}">+ Écrire une critique</a>
+    {% endif %}
     <table>
         <thead>
             <tr>
@@ -21,7 +21,7 @@
         <tbody>
             {% for critique in critiques %}
                 <tr>
-                    <td>{{ critique.auteur }}</td>
+                    <td>{{ critique.membre ? critique.membre.pseudo : 'Anonyme' }}</td>
                     <td>
                         <a href="{{ path('film_show', {id: critique.film.id}) }}">{{ critique.film.titre }}</a>
                     </td>
@@ -31,7 +31,7 @@
                     <td>
                         <a href="{{ path('app_critique_show', {id: critique.id}) }}">Voir</a>
                         {% if is_granted('ROLE_USER') %}
-                        <a href="{{ path('app_critique_edit', {id: critique.id}) }}">Modifier</a>
+                            <a href="{{ path('app_critique_edit', {id: critique.id}) }}">Modifier</a>
                         {% endif %}
                     </td>
                 </tr>

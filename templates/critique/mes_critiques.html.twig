@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes critiques{% endblock %}
+
+{% block body %}
+    <h1>Mes critiques</h1>
+    {% for critique in critiques %}
+        <p>
+            <a href="{{ path('film_show', {id: critique.film.id}) }}">{{ critique.film.titre }}</a>
+            — {{ critique.note }}/10 — {{ critique.texte }}
+        </p>
+    {% else %}
+        <p>Vous n'avez pas encore écrit de critique.</p>
+    {% endfor %}
+{% endblock %}

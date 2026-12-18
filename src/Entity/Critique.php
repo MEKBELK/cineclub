@@ -32,6 +32,9 @@ class Critique
     #[ORM\ManyToOne(inversedBy: 'critiques')]
     #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
     private ?film $film = null;
+
+    #[ORM\ManyToOne(inversedBy: 'critiques')]
+    private ?User $membre = null;
     public function __construct()
     {
         $this->creeLe = new \DateTimeImmutable();
@@ -42,13 +45,6 @@ class Critique
         return $this->id;
     }
 
-<<<<<<< HEAD
-=======
-    
-
-   
-
->>>>>>> critiques
     public function getNote(): ?int
     {
         return $this->note;
@@ -93,6 +89,18 @@ class Critique
     public function setFilm(?film $film): static
     {
         $this->film = $film;
+
+        return $this;
+    }
+
+    public function getMembre(): ?User
+    {
+        return $this->membre;
+    }
+
+    public function setMembre(?User $membre): static
+    {
+        $this->membre = $membre;
 
         return $this;
     }

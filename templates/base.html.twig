@@ -37,6 +37,7 @@
             
             {% if app.user %}
                 <span>Bonjour {{ app.user.pseudo }}</span>
+                <a href="{{ path('mes_critiques') }}">Mes critiques</a>
                 <a href="{{ path('app_logout') }}">Déconnexion</a>
             {% else %}
                 <a href="{{ path('app_login') }}">Connexion</a>

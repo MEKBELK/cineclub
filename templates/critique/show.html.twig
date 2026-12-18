@@ -4,7 +4,7 @@
 
 {% block body %}
     <h1>Critique du film {{ critique.film.titre }} ({{ critique.film.annee }})</h1>
-    <p>Par {{ critique.auteur }}</p>
+    <p> {{ critique.membre ? critique.membre.pseudo : 'Anonyme' }}</p>
 
     <ul>
         <li>Note : {{ critique.note }}/10</li>

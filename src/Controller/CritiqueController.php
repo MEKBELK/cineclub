@@ -30,7 +30,7 @@ final class CritiqueController extends AbstractController
 
         /** @var User $user */
         $user = $this->getUser();
-        $critique->setAuteur($user->getPseudo());
+       $critique->setMembre($user);       // on donne l'OBJET User connecté
         $form = $this->createForm(CritiqueType::class, $critique);
         $form->handleRequest($request);
 
